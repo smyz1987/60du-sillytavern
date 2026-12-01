@@ -1,4 +1,4 @@
-export const VERSION = '0.6.6';
+export const VERSION = '0.6.7';
 export const FEATURES = [
   '内含昼夜主题与顶栏快捷入口，顶栏可收回显示角色横幅',
   '正文支持调节字号、行距，可选用滑块或数值输入',
@@ -11,6 +11,7 @@ export const FEATURES = [
   'Tauritavern 适配'
 ];
 export const CHANGELOG = [
+  ['0.6.7', '梨一维护分叉：初始化若报错则整体自动撤销、界面保持原版不留半成品样式；检查更新改为对照本分叉，不再被上游版本提示覆盖。'],
   ['0.6.6', '正文开关明确为「正文两端对齐」，补上文字排版：整行左右齐边，段落末行自然靠左；默认关闭，沿用原开关选择。'],
   ['0.6.5', '新增左右等边距开关；推理区改为小字号的出餐计时文字，淡茶色下划线昼夜适配；联动支持的浏览器窗口主题色，并兼容柏宝箱美化懒加载与主题切换。'],
   ['0.6.4', '修复首页展开或收起聊天存档时跳回顶部；仅更新当前角色的记录区域，保留原卡片与按钮。'],
@@ -28,7 +29,7 @@ export const CHANGELOG = [
   ['0.4.1', '接入历史消息重新挂载的信笺处理。'],
   ['0.4.0', '更名为 60度，加入原生 UI 主题切换联动。']
 ];
-const REPO = 'https://raw.githubusercontent.com/Sleepbasket/60du-sillytavern/main/manifest.json';
+const REPO = 'https://raw.githubusercontent.com/smyz1987/60du-sillytavern/main/manifest.json';
 let cached = null;
 export function compareVersions(a, b) {
   const parts = value => String(value).replace(/^v/, '').split('.').map(v => parseInt(v, 10) || 0);

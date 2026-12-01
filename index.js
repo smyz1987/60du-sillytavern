@@ -1,13 +1,13 @@
-import { initTopbar } from './topbar.js?v=0.6.6';
+import { initTopbar } from './topbar.js?v=0.6.7';
 import { initLetter, registerLetterChatSurface } from './letter.js';
-import { initTeaHome } from './tea-home.js?v=0.6.6';
+import { initTeaHome } from './tea-home.js?v=0.6.7';
 import { initReception } from './reception.js';
-import { initHostTheme, initBrowserTheme } from './host-theme.js?v=0.6.6';
-import { initReading } from './reading.js?v=0.6.6';
-import { initBackground } from './background.js?v=0.6.6';
-import { migrateBackgrounds, backgroundFor } from './background-settings.js?v=0.6.6';
-import { initGalleryPanel } from './gallery-panel.js?v=0.6.6';
-import { VERSION, initRelease } from './releases.js?v=0.6.6';
+import { initHostTheme, initBrowserTheme } from './host-theme.js?v=0.6.7';
+import { initReading } from './reading.js?v=0.6.7';
+import { initBackground } from './background.js?v=0.6.7';
+import { migrateBackgrounds, backgroundFor } from './background-settings.js?v=0.6.7';
+import { initGalleryPanel } from './gallery-panel.js?v=0.6.7';
+import { VERSION, initRelease } from './releases.js?v=0.6.7';
 
 const KEY = 'manbei_shoutie';
 const DEFAULT = Object.freeze({
@@ -313,12 +313,13 @@ function begin() {
     startupTimer = setTimeout(begin, 250); return;
   }
   started = true;
+  try {
   browserTheme = initBrowserTheme();
   readingMedia = window.matchMedia(PHONE_MEDIA);
   readingMedia.addEventListener?.('change', onReadingViewportChange);
   const link = document.createElement('link');
   link.id = 'mist-theme-link'; link.rel = 'stylesheet';
-  link.href = new URL('./theme.css?v=0.6.6', import.meta.url).href;
+  link.href = new URL('./theme.css?v=0.6.7', import.meta.url).href;
   document.head.append(link);
   const canvas = document.createElement('div');
   canvas.id = 'mist-chat-canvas';
@@ -346,6 +347,10 @@ function begin() {
   listenChat = () => { apply(); cleanupLetter(); cleanupLetter = initLetter(letterEvents); };
   if (eventSource && chatChanged) eventSource.on(chatChanged, listenChat);
   apply();
+  } catch (error) {
+    console.warn('[60度] 初始化失败，已自动撤销全部改动，界面保持原版', error);
+    try { stop(); } catch (_) {}
+  }
 }
 function stop() {
   clearTimeout(startupTimer);
